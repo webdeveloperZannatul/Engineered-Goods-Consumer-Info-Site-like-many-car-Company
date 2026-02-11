@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Heavy Industries | Engineered for the Extreme</title>
+    <meta name="description" content="Premium heavy-duty engineered products for construction, mining, and industrial applications.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        titan: {
+                            blue: '#0F172A',     /* Slate 900 */
+                            dark: '#1E293B',     /* Slate 800 */
+                            light: '#F8FAFC',    /* Slate 50 */
+                            accent: '#F97316',   /* Orange 500 - Safety Orange */
+                            accentHover: '#EA580C',
+                            steel: '#94A3B8'     /* Slate 400 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right, rgba(255,255,255,0.7), rgba(255,255,255,0.2)), url('https://i.postimg.cc/mk995nsf/xtreme-engineering-about-image-2.png?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .image-zoom-container {
+            overflow: hidden;
+        }
+
+        .image-zoom-container img {
+            transition: transform 0.5s ease;
+        }
+
+        .image-zoom-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #F97316;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hide scrollbar for smooth horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-titan-light antialiased">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 bg-titan-accent skew-x-[-12deg] flex items-center justify-center">
+                        <span class="text-white font-bold text-xl skew-x-[12deg]">T</span>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight text-titan-blue">TITAN<span class="text-titan-steel font-normal">IND</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#products" class="nav-link text-sm font-medium text-slate-700 hover:text-titan-accent transition">Products</a>
+                    <a href="#solutions" class="nav-link text-sm font-medium text-slate-700 hover:text-titan-accent transition">Solutions</a>
+                    <a href="#technology" class="nav-link text-sm font-medium text-slate-700 hover:text-titan-accent transition">Technology</a>
+                    <a href="#support" class="nav-link text-sm font-medium text-slate-700 hover:text-titan-accent transition">Support</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-titan-blue flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot"></i> Find Dealer
+                    </a>
+                    <a href="#" class="bg-titan-blue text-white px-6 py-2.5 rounded text-sm font-semibold hover:bg-titan-accent transition-colors duration-300 shadow-lg shadow-blue-900/20">
+                        Request Quote
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-titan-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#products" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-titan-accent hover:bg-slate-50">Products</a>
+                <a href="#solutions" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-titan-accent hover:bg-slate-50">Solutions</a>
+                <a href="#technology" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-titan-accent hover:bg-slate-50">Technology</a>
+                <a href="#" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-titan-accent hover:bg-slate-50">Find Dealer</a>
+                <div class="mt-4 px-3">
+                    <a href="#" class="block w-full text-center bg-titan-blue text-white px-4 py-3 rounded font-bold hover:bg-titan-accent">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="max-w-3xl" data-aos="fade-up" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-titan-accent text-xs font-bold uppercase tracking-wider mb-6 border border-orange-200">
+                    <span class="w-2 h-2 rounded-full bg-titan-accent animate-pulse"></span>
+                    New X-Series Excavators Available
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-titan-blue leading-tight mb-6">
+                    ENGINEERING <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-titan-accent to-red-600">THE EXTREME</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl leading-relaxed">
+                    Uncompromising power, precision, and efficiency. Titan Heavy Industries builds the machinery that builds the world. Experience the next generation of industrial engineering.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#products" class="inline-flex justify-center items-center px-8 py-4 bg-titan-accent text-white font-bold rounded hover:bg-titan-accentHover transition duration-300 shadow-xl shadow-orange-500/20 group">
+                        Explore Products
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#" class="inline-flex justify-center items-center px-8 py-4 bg-white text-titan-blue border border-slate-200 font-bold rounded hover:bg-slate-50 transition duration-300">
+                        <i class="fa-solid fa-play mr-2 text-titan-accent"></i> Watch The Film
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative bottom fade -->
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-titan-light to-transparent"></div>
+    </section>
+
+    <!-- Stats / Trust Section -->
+    <section class="py-12 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+                <div data-aos="fade-up" data-aos-delay="0">
+                    <p class="text-4xl font-display font-bold text-titan-blue">50+</p>
+                    <p class="text-sm text-slate-500 uppercase tracking-wide mt-1">Years Engineering</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-4xl font-display font-bold text-titan-blue">120</p>
+                    <p class="text-sm text-slate-500 uppercase tracking-wide mt-1">Countries Served</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-4xl font-display font-bold text-titan-blue">24/7</p>
+                    <p class="text-sm text-slate-500 uppercase tracking-wide mt-1">Global Support</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-4xl font-display font-bold text-titan-blue">ISO</p>
+                    <p class="text-sm text-slate-500 uppercase tracking-wide mt-1">9001 Certified</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories (The Showroom) -->
+    <section id="products" class="py-24 bg-titan-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-titan-blue mb-4">ENGINEERED FOR PERFORMANCE</h2>
+                <div class="h-1 w-20 bg-titan-accent mx-auto mb-6"></div>
+                <p class="text-slate-600 max-w-2xl mx-auto">Discover our range of heavy-duty machinery designed to tackle the most demanding industrial challenges with maximum efficiency.</p>
+            </div>
+
+            <!-- Category Filter (Visual) -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="px-6 py-2 bg-titan-blue text-white rounded-full font-medium text-sm shadow-lg">All Categories</button>
+                <button class="px-6 py-2 bg-white text-slate-600 border border-gray-200 hover:border-titan-accent hover:text-titan-accent transition rounded-full font-medium text-sm">Excavation</button>
+                <button class="px-6 py-2 bg-white text-slate-600 border border-gray-200 hover:border-titan-accent hover:text-titan-accent transition rounded-full font-medium text-sm">Power Generation</button>
+                <button class="px-6 py-2 bg-white text-slate-600 border border-gray-200 hover:border-titan-accent hover:text-titan-accent transition rounded-full font-medium text-sm">Material Handling</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 bg-gray-100 image-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Titan X500 Excavator" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-titan-blue uppercase">Heavy Duty</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-titan-accent font-bold uppercase mb-2">Excavation</div>
+                        <h3 class="text-xl font-bold text-titan-blue mb-2">Titan X500 Hydraulic Excavator</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2">Best-in-class breakout force and fuel efficiency for large scale mining operations.</p>
+                        
+                        <!-- Mini Specs -->
+                        <div class="grid grid-cols-2 gap-4 mb-6 border-t border-gray-100 pt-4">
+                            <div>
+                                <span class="block text-xs text-gray-400">Operating Weight</span>
+                                <span class="block font-semibold text-slate-800">52,000 kg</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-gray-400">Engine Power</span>
+                                <span class="block font-semibold text-slate-800">320 kW</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-titan-blue group-hover:text-titan-accent transition">
+                            View Specifications <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 bg-gray-100 image-zoom-container">
+                        <img src="https://www.kentepower.com/uploads/40.Kentpower-Open-Type-Heavy-Duty-Industrial-Diesel-Generating-Set.jpg?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Industrial Generator" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-titan-blue uppercase">Power Gen</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-titan-accent font-bold uppercase mb-2">Power Systems</div>
+                        <h3 class="text-xl font-bold text-titan-blue mb-2">G-Series 2000kW GenSet</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2">Reliable prime and standby power for hospitals, data centers, and industrial facilities.</p>
+                        
+                        <!-- Mini Specs -->
+                        <div class="grid grid-cols-2 gap-4 mb-6 border-t border-gray-100 pt-4">
+                            <div>
+                                <span class="block text-xs text-gray-400">Output</span>
+                                <span class="block font-semibold text-slate-800">2000 kVA</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-gray-400">Fuel Type</span>
+                                <span class="block font-semibold text-slate-800">Diesel / Gas</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-titan-blue group-hover:text-titan-accent transition">
+                            View Specifications <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative h-64 bg-gray-100 image-zoom-container">
+                        <img src="https://www.socma-forklift.com/uploads/202016742/20-ton-diesel-heavy-forklift-truck51220995040.jpg?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Forklift" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-titan-blue uppercase">Logistics</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-titan-accent font-bold uppercase mb-2">Material Handling</div>
+                        <h3 class="text-xl font-bold text-titan-blue mb-2">L-Series Heavy Forklift</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2">Engineered for port operations and heavy industrial lifting with electric drivetrain options.</p>
+                        
+                        <!-- Mini Specs -->
+                        <div class="grid grid-cols-2 gap-4 mb-6 border-t border-gray-100 pt-4">
+                            <div>
+                                <span class="block text-xs text-gray-400">Lift Capacity</span>
+                                <span class="block font-semibold text-slate-800">16 Ton</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-gray-400">Power Source</span>
+                                <span class="block font-semibold text-slate-800">Li-Ion Electric</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-titan-blue group-hover:text-titan-accent transition">
+                            View Specifications <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-block border-2 border-titan-blue text-titan-blue px-8 py-3 rounded font-bold hover:bg-titan-blue hover:text-white transition duration-300">View Full Catalog</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Prop / Innovation -->
+    <section id="technology" class="py-24 bg-titan-blue text-white relative overflow-hidden">
+        <!-- Abstract Background Shape -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-800 skew-x-12 transform translate-x-1/4 opacity-50 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">INTELLIGENCE BUILT IN</h2>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                        Every Titan machine is equipped with <strong>TitanConnect™</strong>, our proprietary telemetry system. Monitor health, optimize fuel consumption, and predict maintenance needs before they become downtime.
+                    </p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded bg-white/10 flex items-center justify-center text-titan-accent text-xl">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold">Real-time Diagnostics</h4>
+                                <p class="text-slate-400 text-sm mt-1">Live data streams to your fleet management dashboard.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded bg-white/10 flex items-center justify-center text-titan-accent text-xl">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold">Eco-Drive Efficiency</h4>
+                                <p class="text-slate-400 text-sm mt-1">Hybrid drive systems reduce carbon footprint by up to 30%.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded bg-white/10 flex items-center justify-center text-titan-accent text-xl">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold">Active Safety 360</h4>
+                                <p class="text-slate-400 text-sm mt-1">Radar and camera systems to prevent worksite accidents.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:w-1/2 relative" data-aos="fade-left">
+                    <div class="relative rounded-lg overflow-hidden border-4 border-white/10 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Engineer with Tablet" class="w-full">
+                        <!-- UI Overlay Mockup -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur p-4 rounded border border-white/10">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-400">STATUS: ACTIVE</span>
+                                <span class="text-xs text-green-400"><i class="fa-solid fa-circle text-[8px] mr-1"></i> ONLINE</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-titan-accent w-3/4"></div>
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs text-white font-mono">
+                                <span>FUEL: 75%</span>
+                                <span>LOAD: 82%</span>
+                                <span>TEMP: OK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="solutions" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-titan-blue mb-4">INDUSTRIES WE SERVE</h2>
+                <div class="h-1 w-20 bg-titan-accent mx-auto mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Construction">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="border-l-4 border-titan-accent pl-4">
+                            <h3 class="text-2xl font-bold text-white mb-2">Construction</h3>
+                            <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Building the infrastructure of tomorrow with heavy earthmoving equipment.</p>
+                            <a href="#" class="inline-block mt-4 text-titan-accent text-sm font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">View Solutions</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://www.prevor.com/app/uploads/sites/3/2020/08/mining.jpg?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Mining">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="border-l-4 border-titan-accent pl-4">
+                            <h3 class="text-2xl font-bold text-white mb-2">Mining</h3>
+                            <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Extraction solutions for the deepest and harshest environments on earth.</p>
+                            <a href="#" class="inline-block mt-4 text-titan-accent text-sm font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">View Solutions</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1473187983305-f615310e7daa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Marine">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="border-l-4 border-titan-accent pl-4">
+                            <h3 class="text-2xl font-bold text-white mb-2">Marine & Offshore</h3>
+                            <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Power and propulsion systems for commercial vessels and offshore rigs.</p>
+                            <a href="#" class="inline-block mt-4 text-titan-accent text-sm font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">View Solutions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dealer Locator / CTA -->
+    <section class="py-24 bg-gray-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-titan-blue rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="md:w-1/2 p-12 flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold text-white mb-4">READY TO WORK?</h2>
+                    <p class="text-slate-300 mb-8 text-lg">Find an authorized Titan dealer near you for sales, service, and genuine parts. Our global network is ready to support your operations.</p>
+                    
+                    <form class="bg-white/10 p-2 rounded-lg flex flex-col sm:flex-row gap-2">
+                        <input type="text" placeholder="Enter Zip Code or City" class="bg-transparent text-white placeholder-gray-400 px-4 py-3 flex-grow outline-none focus:bg-white/5 rounded transition">
+                        <button type="button" class="bg-titan-accent text-white font-bold px-6 py-3 rounded hover:bg-titan-accentHover transition shadow-lg whitespace-nowrap">
+                            Find Dealer
+                        </button>
+                    </form>
+                    <div class="mt-4 flex items-center text-sm text-slate-400">
+                        <i class="fa-solid fa-location-arrow mr-2"></i> Or use your current location
+                    </div>
+                </div>
+                <div class="md:w-1/2 bg-slate-700 relative min-h-[300px]">
+                    <!-- Stylized Map Placeholder -->
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay" alt="Map">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                         <div class="grid grid-cols-3 gap-8 p-8">
+                             <!-- Map Pins -->
+                             <div class="text-titan-accent animate-bounce" style="animation-delay: 0s"><i class="fa-solid fa-location-dot text-3xl drop-shadow-lg"></i></div>
+                             <div class="text-titan-accent animate-bounce" style="animation-delay: 0.2s"><i class="fa-solid fa-location-dot text-3xl drop-shadow-lg"></i></div>
+                             <div class="text-titan-accent animate-bounce" style="animation-delay: 0.4s"><i class="fa-solid fa-location-dot text-3xl drop-shadow-lg"></i></div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-titan-blue text-white pt-20 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-6 h-6 bg-titan-accent skew-x-[-12deg] flex items-center justify-center">
+                            <span class="text-white font-bold text-xs skew-x-[12deg]">T</span>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-tight">TITAN<span class="text-slate-400 font-normal">IND</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Engineered for the extreme. We provide the world's most durable and advanced industrial machinery for construction, mining, and power generation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-titan-accent hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-titan-accent hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-titan-accent hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Products</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Excavators</a></li>
+                        <li><a href="#" class="hover:text-white transition">Wheel Loaders</a></li>
+                        <li><a href="#" class="hover:text-white transition">Industrial Generators</a></li>
+                        <li><a href="#" class="hover:text-white transition">Marine Engines</a></li>
+                        <li><a href="#" class="hover:text-white transition">Used Inventory</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Find a Dealer</a></li>
+                        <li><a href="#" class="hover:text-white transition">Parts Catalog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Maintenance Manuals</a></li>
+                        <li><a href="#" class="hover:text-white transition">Warranty Info</a></li>
+                        <li><a href="#" class="hover:text-white transition">Safety Training</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Stay Connected</h4>
+                    <p class="text-slate-400 text-sm mb-4">Receive the latest updates on technology and industrial trends.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Email Address" class="w-full bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded focus:outline-none focus:border-titan-accent transition text-sm">
+                        <button class="w-full bg-titan-accent text-white font-bold py-2 rounded hover:bg-titan-accentHover transition text-sm">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm" style="color: white;">© 2026 Titan Heavy Industries. All rights reserved developed by Zannatul.</p>
+                <div class="flex space-x-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Sticky Header Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
